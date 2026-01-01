@@ -1,0 +1,15 @@
+accelerate launch train_dreambooth_lora_sdxl.py \
+  --pretrained_model_name_or_path stabilityai/stable-diffusion-xl-base-1.0 \
+  --instance_data_dir "/content/.../on_model" \  # Now with new images
+  --output_dir "/content/lora_shoes_v2" \
+  --instance_prompt "photo of sks shoe on model" \  # ⭐ SAME as before!
+  --class_prompt "photo of shoes" \
+  --resolution 640 \
+  --train_batch_size 1 \
+  --gradient_accumulation_steps 4 \
+  --learning_rate 1e-4 \
+  --max_train_steps 5000 \
+  --resume_from_checkpoint "/content/lora_output_shoes" \  # Resume
+  --center_crop \
+  --random_flip \
+  --mixed_precision fp16
